@@ -1,0 +1,6 @@
+admin_user:
+  email:
+    already_used: 'There is already an account with this email'
+    invalid: 'Please enter a valid email address'
+  password:
+    too_short: 'Password should be at least {{ limit }} characters'

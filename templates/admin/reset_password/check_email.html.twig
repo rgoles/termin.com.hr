@@ -1,0 +1,74 @@
+{% extends 'admin/layout/auth_layout.html.twig' %}
+
+{% block form %}
+    <div class="card bg-base-100 card-border overflow-hidden lg:card-side">
+        <figure class="!hidden lg:!flex !max-w-5/10">
+            <img
+                src="{{ asset('images/auth_form_side.webp') }}"
+                alt="Password Reset Email Sent" class="w-full h-full object-cover"/>
+        </figure>
+        <div class="card-body ">
+
+            <h2 class="card-title pb-4">{{ 'Check email'|trans }}</h2>
+            <div class="mx-auto w-full max-w-[480px] lg:max-w-[640px] xl:max-w-[768px]">
+                <div class="bg-stone-50 px-6 py-12 shadow-sm shadow-stone-300 sm:rounded-lg sm:px-12">
+
+                    <p>
+                        {{ 'If an account matching your email exists, then an email was just sent that contains a link that you can use to reset your password.'|trans }}
+                        {{ 'This link will expire in %expirationMessageKey%.'|trans({'%expirationMessageKey%': resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle')}) }}
+                    </p>
+                    <p>{{ 'If you don\'t receive an email please check your spam folder or'|trans }}
+                        <a class="font-bold"
+                           href="{{ path('admin_forgot_password_request') }}">{{ 'try again'|trans }}</a>.</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+{# {% block body %} #}
+
+{# <div class="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8"> #}
+{#    <div class="sm:mx-auto sm:w-full lg:max-w-[640px] xl:max-w-[768px]"> #}
+{#        <div class="w-16 h-16 mx-auto"> #}
+{#            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64" #}
+{#                 aria-hidden="true"> #}
+{#                <rect x="4" y="8" width="44" height="36" rx="4" fill="#57534e"/> #}
+{#                <rect x="8" y="16" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="16" y="16" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="24" y="16" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="32" y="16" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="40" y="16" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="8" y="24" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="16" y="24" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="24" y="24" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="32" y="24" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="40" y="24" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="8" y="32" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="16" y="32" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <rect x="24" y="32" width="6" height="6" rx="1" fill="#fafaf9"/> #}
+{#                <circle cx="48" cy="48" r="12" fill="#57534e"/> #}
+{#                <path d="M48 42V48L52 50" stroke="#fafaf9" stroke-width="2" stroke-linecap="round"/> #}
+{#            </svg> #}
+{#        </div> #}
+{#        <h2 class="mt-2 text-center text-2xl/9 font-bold tracking-tight text-stone-900"> #}
+{#            {{ 'Check email'|trans }}</h2> #}
+{#    </div> #}
+
+{#    <div class="mt-10 mx-auto w-full max-w-[480px] lg:max-w-[640px] xl:max-w-[768px]"> #}
+{#        <div class="bg-stone-50 px-6 py-12 shadow-sm shadow-stone-300 sm:rounded-lg sm:px-12"> #}
+
+{#    <p> #}
+{#        {{ 'If an account matching your email exists, then an email was just sent that contains a link that you can use to reset your password.'|trans }} #}
+{#        {{ 'This link will expire in %expirationMessageKey%.'|trans({'%expirationMessageKey%': resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle')}) }} #}
+{#    </p> #}
+{#            <p>{{ 'If you don\'t receive an email please check your spam folder or'|trans }} <a #}
+{#                    href="{{ path('admin_forgot_password_request') }}">{{ 'try again'|trans }}</a>.</p> #}
+
+{#        </div> #}
+{#    </div> #}
+{# </div> #}
+{# {% endblock %} #}

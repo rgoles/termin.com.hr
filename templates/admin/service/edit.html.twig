@@ -1,0 +1,18 @@
+{% extends 'admin/layout/base_admin.html.twig' %}
+
+{% block title %}Edit Service{% endblock %}
+
+{% block content %}
+<div class="flex flex-col p-4 items-start overflow-hidden w-full md:px-12 lg:px-16 md:my-2">
+
+    <h1 class="text-2xl font-medium my-2">{{ 'Edit Service'|trans }}</h1>
+
+    <div class="divider"></div>
+
+    {{ include('admin/service/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_admin_service_index') }}">back to list</a>
+
+    {{ include('admin/service/_delete_form.html.twig') }}
+</div>
+{% endblock %}

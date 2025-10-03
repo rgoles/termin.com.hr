@@ -1,0 +1,23 @@
+{% extends 'admin/layout/auth_layout.html.twig' %}
+
+{% block form %}
+    <div class="card bg-base-100 card-border overflow-hidden lg:card-side">
+        <figure class="!hidden lg:!flex !max-w-5/10">
+            <img
+                src="{{ asset('images/auth_form_side.webp') }}"
+                alt="Register" class="w-full h-full object-cover"/>
+        </figure>
+        <div class="card-body ">
+            <div>
+                <h2 class="card-title pb-4">{{ 'Sign Up'|trans }}</h2>
+                {{ form_errors(registrationForm) }}
+                {{ form_start(registrationForm) }}
+                {{ form_end(registrationForm) }}
+                <div class="mt-10 text-center text-sm/6 text-stone-700">
+                    <p>{{ 'Existing User?'|trans }} <a href="{{ path(registrationForm.vars.login_path) }}"
+                                                       class="link link-hover link-primary">{{ 'Log In'|trans }}</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

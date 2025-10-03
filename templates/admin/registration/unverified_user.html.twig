@@ -1,0 +1,85 @@
+{% extends 'admin/layout/auth_layout.html.twig' %}
+
+{% block form %}
+    <div class="card bg-base-100 card-border overflow-hidden lg:card-side">
+        <figure class="!hidden lg:!flex !max-w-5/10">
+            <img
+                src="{{ asset('images/auth_form_side.webp') }}"
+                alt="Register" class="w-full h-full object-cover"/>
+        </figure>
+        <div class="card-body ">
+            <div>
+                <h2 class="card-title pb-4">{{ 'Welcome, %firstName% %lastName%'|trans({'%firstName%': app.user.firstName, '%lastName%': app.user.lastName}) }}</h2>
+                {% for label, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="flash-{{ label }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+                <p class="mt-2">
+                    {{ 'We\'ve sent a confirmation link to your email address. Please check your inbox and click the link to activate your account.'|trans }}
+                    <br class="hidden sm:inline">{{ 'Didn\'t receive the email?'|trans }}
+                    <a href="{{ path('admin_resend_confirmation') }}"
+                       class="font-semibold text-indigo-600 hover:underline">
+                        {{ 'Resend it'|trans }}
+                    </a>.
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{#{% block body %}#}
+
+{#    <div class="flex min-h-full flex-col justify-center py-12 sm:px-6 lg:px-8">#}
+{#        <div class="sm:mx-auto sm:w-full lg:max-w-[640px] xl:max-w-[768px]">#}
+{#            <div class="w-16 h-16 mx-auto">#}
+{#                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64"#}
+{#                     aria-hidden="true">#}
+{#                    <rect x="4" y="8" width="44" height="36" rx="4" fill="#57534e"/>#}
+{#                    <rect x="8" y="16" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="16" y="16" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="24" y="16" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="32" y="16" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="40" y="16" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="8" y="24" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="16" y="24" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="24" y="24" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="32" y="24" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="40" y="24" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="8" y="32" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="16" y="32" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <rect x="24" y="32" width="6" height="6" rx="1" fill="#fafaf9"/>#}
+{#                    <circle cx="48" cy="48" r="12" fill="#57534e"/>#}
+{#                    <path d="M48 42V48L52 50" stroke="#fafaf9" stroke-width="2" stroke-linecap="round"/>#}
+{#                </svg>#}
+{#            </div>#}
+{#            <h2 class="mt-2 text-center text-2xl/9 font-bold tracking-tight text-stone-900">#}
+{#                {{ 'Welcome, %firstName% %lastName%'|trans({'%firstName%': app.user.firstName, '%lastName%': app.user.lastName}) }}</h2>#}
+{#        </div>#}
+
+{#        <div class="mt-10 mx-auto w-full max-w-[480px] lg:max-w-[640px] xl:max-w-[768px]">#}
+{#            <div class="bg-stone-50 px-6 py-12 shadow-sm shadow-stone-300 sm:rounded-lg sm:px-12">#}
+{#                {% for label, messages in app.flashes %}#}
+{#                    {% for message in messages %}#}
+{#                        <div class="flash-{{ label }}" role="alert">#}
+{#                            {{ message }}#}
+{#                        </div>#}
+{#                    {% endfor %}#}
+{#                {% endfor %}#}
+{#                <p class="mt-2">#}
+{#                    {{ 'We\'ve sent a confirmation link to your email address. Please check your inbox and click the link to activate your account.'|trans }}#}
+{#                    <br class="hidden sm:inline">{{ 'Didn\'t receive the email?'|trans }}#}
+{#                    <a href="{{ path('admin_resend_confirmation') }}"#}
+{#                       class="font-semibold text-indigo-600 hover:underline">#}
+{#                        {{ 'Resend it'|trans }}#}
+{#                    </a>.#}
+{#                </p>#}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+
+
+{#{% endblock %}#}

@@ -1,0 +1,7 @@
+{% extends 'admin/layout/base_admin.html.twig' %}
+
+{% block title %}Edit Company{% endblock %}
+
+{% block content %}
+    {{ include('admin/company/_form.html.twig', {'button_label': 'Update'}) }}
+{% endblock %}

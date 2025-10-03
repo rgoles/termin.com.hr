@@ -1,0 +1,43 @@
+{% extends 'admin/layout/auth_layout.html.twig' %}
+
+{% block form %}
+    <div class="card bg-base-100 card-border overflow-hidden lg:card-side">
+        <figure class="!hidden lg:!flex !max-w-5/10">
+            <img
+                src="{{ asset('images/auth_form_side.webp') }}"
+                alt="Log-In" class="w-full h-full object-cover"/>
+        </figure>
+        <div class="card-body ">
+            <div>
+                <h2 class="card-title pb-4">{{ 'Log In'|trans }}</h2>
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                {{ form_errors(loginForm) }}
+                {{ form_start(loginForm) }}
+                    {{ form_row(loginForm.email) }}
+                    {{ form_row(loginForm.password) }}
+
+                    <div class="flex justify-between items-center mb-4">
+                        {{ form_row(loginForm._remember_me, {
+                            row_attr: { class: '!mb-0' }
+                        }) }}
+                        <div class="text-right text-sm/6 text-stone-700">
+                            <a href="{{ path(loginForm.vars.forgot_password_path) }}" class="link link-hover link-primary">{{ 'Forgot your password?'|trans }}</a>
+                        </div>
+                    </div>
+
+                    {{ form_row(loginForm.submit) }}
+
+                    <div class="mt-10 text-center text-sm/6 text-stone-700">
+                        <p>{{ 'New User?'|trans }} <a href="{{ path(loginForm.vars.register_path) }}" class="link link-hover link-primary">{{ 'Signup'|trans }}</a></p>
+                    </div>
+                {{ form_end(loginForm) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

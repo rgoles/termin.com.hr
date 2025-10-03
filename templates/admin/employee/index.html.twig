@@ -1,0 +1,26 @@
+{% extends 'admin/layout/base_admin.html.twig' %}
+
+{% block title %}{{ 'Employee index'|trans({}, 'messages') }}{% endblock %}
+
+{% block content %}
+<div class="flex flex-col p-4 items-start overflow-hidden w-full md:px-12 lg:px-16 md:my-2">
+    <h1 class="text-2xl font-medium my-2">{{ 'Employees List'|trans({}, 'messages') }}</h1>
+
+    <div class="divider"></div>
+
+    {# React Data Grid #}
+    <div {{ react_component('admin/EmployeeDataGrid', {
+            employees: employeesData,
+            editUrl: path('app_admin_employee_edit', {'id': '__id__'}),
+            deleteUrl: path('app_admin_employee_delete', {'id': '__id__'}),
+            translations: translations,
+            csrfToken: csrf_token('delete')
+        }) }}
+        class="w-full"
+    ></div>
+
+    <div class="mt-4">
+        <a href="{{ path('app_admin_employee_new') }}" class="btn btn-primary btn-md">{{ 'Create new'|trans({}, 'messages') }}</a>
+    </div>
+</div>
+{% endblock %}
